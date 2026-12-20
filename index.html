@@ -1,106 +1,167 @@
 <!DOCTYPE html>
 <html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>HR Marketing · Workshop Hub</title>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&family=Anuphan:wght@400;600&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@900&family=Poppins:wght@400;500;600&family=Prompt:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#141414;--mute:#666;--line:#ddd;--bg:#fff;--soft:#f6f6f4}
-*{box-sizing:border-box}body{margin:0;font:16px/1.65 Poppins,Anuphan,Arial,sans-serif;color:var(--ink);background:var(--bg)}
-.w{max-width:860px;margin:0 auto;padding:32px 20px 80px}
-h1{font-size:28px;margin:0 0 6px}h2{font-size:22px;margin:48px 0 6px;padding-top:24px;border-top:1px solid var(--line)}h3{font-size:16px;margin:28px 0 8px}
-.sub{color:var(--mute);margin:0 0 16px}
-nav{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0}nav a{border:1px solid var(--ink);padding:6px 14px;border-radius:999px;color:var(--ink);text-decoration:none;font-size:14px}
-nav a:hover{background:var(--ink);color:#fff}
-.box{border:1px solid var(--line);padding:14px 18px;margin:12px 0;background:var(--soft)}
-.p{border:1px solid var(--ink);margin:14px 0;background:#fff}
-.p .t{display:flex;justify-content:space-between;align-items:center;padding:8px 14px;border-bottom:1px solid var(--line);font-weight:600;font-size:14px}
-.p pre{margin:0;padding:14px;white-space:pre-wrap;font:inherit;font-size:15px}
-button{font:inherit;font-size:13px;border:1px solid var(--ink);background:#fff;padding:3px 12px;cursor:pointer}
-button:hover,button.ok{background:var(--ink);color:#fff}
-ol,ul{padding-left:22px}li{margin:4px 0}
-a.dl{display:inline-block;border:1px solid var(--ink);padding:8px 16px;color:var(--ink);text-decoration:none;font-weight:600}
-a.dl:hover{background:var(--ink);color:#fff}
-.tag{font-size:12px;color:var(--mute)}
-table{border-collapse:collapse;width:100%;font-size:14px}td,th{border:1px solid var(--line);padding:6px 10px;text-align:left}
-.crimson{color:#c1121f}
-</style></head><body><div class="w">
-<h1>HR Marketing · Workshop Hub<span class="crimson">.</span></h1>
-<p class="sub">2 Workshop · ใช้ Gemini Notebook + Gemini · ทุกอย่างในหน้านี้ copy แล้ววางได้เลย</p>
-<nav><a href="#start">เริ่มต้น</a><a href="#ws1">Workshop 1 · Knowledge Hub</a><a href="#ws2">Workshop 2 · Campaign</a><a href="#tips">ติดขัดทำไง</a></nav>
+:root{--bg:#FFFCF3;--paper:#fff;--ink:#2B2B2B;--soft:#6E6A62;--line:#EFE8D6;--red:#DB184C;--lime:#DAF856;--peri:#AAB6FA;--cyan:#7FF0F2;
+--pbg:#F2F4FF;--pline:#DDE2FF;--ta:#E6EAFF;--tb:#DBFBFB;--tc:#F1FBC9;--muted:#F8F4E8;--warn:#FFF1DC;--warnl:#F3D29E;
+--font:"Poppins","Prompt",system-ui,sans-serif;--display:"League Spartan","Poppins",sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.7 var(--font);-webkit-font-smoothing:antialiased}
+a{color:inherit}button{font:inherit;color:inherit}[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--peri);outline-offset:2px;border-radius:6px}
+.top{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top-in{max-width:1080px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{font-family:var(--display);font-weight:900;color:var(--red);text-decoration:none;font-size:18px;line-height:1}
+.brand small{display:block;font:600 11px var(--font);color:var(--ink);letter-spacing:.12em;text-transform:uppercase;margin-top:3px}
+.tnav{display:flex;gap:6px;flex-wrap:wrap}.tnav a{text-decoration:none;font-size:13.5px;font-weight:500;padding:5px 14px;border-radius:999px;border:1px solid var(--line);background:var(--paper)}
+.tnav a.on,.tnav a:hover{background:var(--red);color:#fff;border-color:var(--red)}
+.wrap{max-width:1080px;margin:0 auto;padding:40px 20px 120px}
+.pill{display:inline-block;background:var(--lime);font-weight:600;font-size:14px;padding:5px 16px;border-radius:999px;margin-bottom:14px}
+h1{font-family:var(--display);font-weight:900;margin:0;color:var(--red);font-size:clamp(40px,7.5vw,80px);line-height:.92;letter-spacing:-.02em;text-transform:uppercase;text-wrap:balance}
+h1.sm{font-size:clamp(34px,5.4vw,60px);line-height:.95}
+h1 .th{display:block;font-family:"Prompt",var(--font);text-transform:none;letter-spacing:0;font-weight:600;color:var(--ink);font-size:clamp(20px,2.8vw,28px);line-height:1.35;margin-top:14px}
+.lede{font-size:17.5px;color:var(--soft);max-width:62ch;margin:16px 0 0}
+h2{font-size:24px;font-weight:600;margin:0 0 4px;line-height:1.3}
+.h2s{margin:0 0 18px;color:var(--soft);font-size:15px;max-width:70ch}
+section.blk{margin-top:56px;padding-top:40px;border-top:1px solid var(--line)}
+.crumb{display:inline-block;font-size:14px;color:var(--soft);text-decoration:none;margin-bottom:22px;font-weight:500}.crumb:hover{color:var(--red)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px}
+.ex{display:flex;flex-direction:column;gap:10px;background:var(--paper);border:1.5px solid color-mix(in srgb,var(--red) 30%,var(--line));border-radius:16px;padding:22px;text-decoration:none;box-shadow:0 4px 14px -10px rgba(0,0,0,.35);transition:.15s}
+.ex:hover{transform:translateY(-2px);border-color:var(--red)}
+.ex-top{display:flex;justify-content:space-between;align-items:center}
+.code{font-family:var(--display);font-weight:900;font-size:38px;line-height:1;color:var(--red)}
+.ex h3{margin:0;font-size:19px;font-weight:600;line-height:1.35}.ex p{margin:0;font-size:14.5px;color:var(--soft)}
+.go{align-self:flex-start;margin-top:4px;background:var(--red);color:#fff;font-weight:600;font-size:13.5px;padding:6px 16px;border-radius:999px}
+.chip{font-size:12.5px;padding:3px 10px;border-radius:999px;background:var(--ta);font-weight:500;white-space:nowrap;display:inline-block}.chip.b{background:var(--tb)}.chip.c{background:var(--tc)}
+.status{font-size:12px;font-weight:600;padding:3px 10px;border-radius:999px;background:var(--lime)}
+.meta{display:grid;grid-template-columns:repeat(3,1fr);margin-top:28px;background:var(--paper);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.meta div{padding:14px 18px;border-right:1px solid var(--line)}.meta div:last-child{border:0}
+.meta dt{font-size:13px;color:var(--soft);font-weight:500}.meta dd{margin:2px 0 0;font-weight:600;font-size:15.5px;line-height:1.4}
+@media(max-width:640px){.meta{grid-template-columns:1fr}.meta div{border-right:0;border-bottom:1px solid var(--line)}}
+.flow{display:flex;gap:0;overflow-x:auto;padding-bottom:6px}
+.node{flex:1 1 0;min-width:150px;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:6px}
+.node.io{background:var(--tb);border-color:transparent}.node.out{background:var(--lime);border-color:transparent}
+.node .k{font-size:13px;font-weight:600;color:var(--red)}.node.io .k,.node.out .k{color:inherit;opacity:.75}
+.node b{font-weight:600;font-size:15px;line-height:1.35}.node span{font-size:13px;color:var(--soft);line-height:1.45}
+.arrow{flex:0 0 26px;display:grid;place-items:center;color:var(--red);font-weight:700}
+.kit{background:var(--paper);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.kit li{list-style:none;display:grid;grid-template-columns:1fr auto;gap:2px 20px;align-items:center;padding:16px 20px;border-bottom:1px solid var(--line)}
+.kit li:last-child{border:0}.kit ul{margin:0;padding:0}.kit li b{font-weight:600;font-size:15.5px}.kit li span{grid-column:1;font-size:14px;color:var(--soft)}
+.kit li .side{grid-column:2;grid-row:1/span 2}
+.dl{display:inline-block;white-space:nowrap;background:var(--red);color:#fff;text-decoration:none;font-weight:600;font-size:14px;padding:8px 18px;border-radius:999px}
+.dl:hover{filter:brightness(1.08)}
+.tag{display:inline-block;font-size:12.5px;font-weight:600;padding:3px 10px;border-radius:999px;background:var(--tc)}.tag.need{background:var(--red);color:#fff}
+.steps{display:flex;flex-direction:column;gap:16px}
+.step{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:22px;display:grid;grid-template-columns:54px 1fr;gap:6px 16px}
+.n{font-family:var(--display);font-weight:900;font-size:44px;line-height:1;color:var(--red)}
+.step h3{margin:2px 0 4px;font-size:18px;font-weight:600;line-height:1.4}.step p{margin:0 0 8px;color:var(--soft);font-size:15px}
+.step .body{grid-column:2}
+.prompt{background:var(--pbg);border:1px solid var(--pline);border-radius:12px;margin:10px 0 0;overflow:hidden}
+.prompt .ph{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 14px;font-size:13px;font-weight:600;border-bottom:1px solid var(--pline)}
+.prompt pre{margin:0;padding:14px;white-space:pre-wrap;font:inherit;font-size:14.5px;line-height:1.65}
+.cp{border:0;background:var(--red);color:#fff;font-weight:600;font-size:12.5px;padding:4px 14px;border-radius:999px;cursor:pointer}.cp.ok{background:var(--ink)}
+.note{background:var(--warn);border:1px solid var(--warnl);border-radius:12px;padding:12px 16px;font-size:14.5px;margin:12px 0 0}
+.get{background:var(--lime);border-radius:16px;padding:18px 22px;margin-top:24px}.get b{font-weight:600}
+.get ul{margin:6px 0 0;padding-left:20px}
+table{width:100%;border-collapse:collapse;background:var(--paper);border:1px solid var(--line);border-radius:16px;overflow:hidden;font-size:14.5px}
+td,th{padding:12px 16px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{background:var(--muted);font-weight:600}tr:last-child td{border:0}
+.two{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.mini{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:16px}
+.mini h3{margin:0 0 2px;font-size:16px}
+@media(max-width:560px){.step{grid-template-columns:1fr}.step .body{grid-column:1}.kit li{grid-template-columns:1fr}.kit li .side{grid-column:1;grid-row:auto}}
+</style></head><body>
+<header class="top"><div class="top-in"><a class="brand" href="#home">GRID &amp; DOTS<small>Workshop Hub · HR Marketing</small></a>
+<nav class="tnav"><a href="#home" data-v="home">Home</a><a href="#ws1" data-v="ws1">Workshop 1</a><a href="#ws2" data-v="ws2">Workshop 2</a></nav></div></header>
+<main class="wrap">
 
-<h2 id="start">เริ่มต้น (5 นาที)</h2>
-<ol>
-<li>ล็อกอิน Google ของตัวเอง แล้วเปิด Gemini Notebook (notebooklm.google.com) กับ Gemini (gemini.google.com) ไว้ 2 แท็บ</li>
-<li>ดาวน์โหลดชุดข้อมูลบริษัทสมมติ แล้วแตก zip ไว้ในเครื่อง</li>
-</ol>
-<p><a class="dl" href="downloads/company-pack.zip">ดาวน์โหลด Company Pack (zip, 8 ไฟล์)</a></p>
-<div class="box"><b>บริษัทสมมติ: ฟ้าใส โลจิสติกส์</b> (พนักงาน 620 คน) ข้อมูลทั้งหมดแต่งขึ้นเพื่อใช้ในคลาส ไม่ใช่บริษัทจริง<br>
-ตำแหน่งที่หายาก 2 ตำแหน่ง ให้เลือก 1 อย่าง: <b>A) ช่างเทคนิคระบบคลังอัตโนมัติ</b> หรือ <b>B) นักวิเคราะห์ข้อมูลโลจิสติกส์</b><br>
-<span class="tag">ในคลาสใช้เฉพาะข้อมูลชุดนี้ ไม่ต้องใส่ข้อมูลพนักงานหรือผู้สมัครจริงของบริษัทตัวเอง</span></div>
+<div id="home" data-view>
+<span class="pill">Mon 21 Dec 2026 · Zoom</span>
+<h1>HR Marketing<span class="th">Workshop Hub · ลงมือทำกับ AI ทีละขั้น</span></h1>
+<p class="lede">2 Workshop ใช้ Gemini Notebook สร้างคลังความรู้ของตัวเอง แล้วดึงมาทำแคมเปญสรรหาคนใน Gemini ทุก prompt กด Copy แล้ววางได้เลย</p>
+<section class="blk"><h2>เริ่มต้น</h2><p class="h2s">ทำ 2 อย่างนี้ก่อนเข้า Workshop 1</p>
+<div class="kit"><ul>
+<li><b>ล็อกอิน Google ของตัวเอง</b><span>เปิด Gemini Notebook (notebooklm.google.com) และ Gemini (gemini.google.com) ไว้ 2 แท็บ</span><div class="side"><span class="tag need">ต้องมี</span></div></li>
+<li><b>Company Pack: ฟ้าใส โลจิสติกส์ (zip, 8 ไฟล์)</b><span>บริษัทสมมติ พนักงาน 620 คน ข้อมูลทั้งหมดแต่งขึ้นเพื่อคลาสนี้ แตก zip ไว้ในเครื่อง</span><div class="side"><a class="dl" href="downloads/company-pack.zip">ดาวน์โหลด</a></div></li>
+</ul></div></section>
+<section class="blk"><h2>2 Workshop</h2><p class="h2s">ตำแหน่งที่หายากให้เลือก 1 อย่าง: A) ช่างเทคนิคระบบคลังอัตโนมัติ หรือ B) นักวิเคราะห์ข้อมูลโลจิสติกส์</p>
+<div class="grid">
+<a class="ex" href="#ws1"><div class="ex-top"><span class="code">W1</span><span class="status">~45 นาที</span></div><h3>สร้าง Knowledge Hub ของตัวเอง</h3><p>รวมข้อมูล HR ไว้ใน Gemini Notebook ให้ AI ตอบพร้อมแหล่งที่มา และทำเป็น Quiz กับ FAQ ได้ในไม่กี่นาที</p><div><span class="chip">Gemini Notebook</span> <span class="chip b">Quiz · FAQ</span> <span class="chip c">Context Brief</span></div><span class="go">เปิด Workshop 1 →</span></a>
+<a class="ex" href="#ws2"><div class="ex-top"><span class="code">W2</span><span class="status">~90 นาที</span></div><h3>ทำ HR Marketing Campaign</h3><p>ดึง Knowledge Hub มาใน Gemini ทำ Persona, Hook, โพสต์ และ Campaign One-pager แล้วออกเป็นโครงสไลด์</p><div><span class="chip">Gemini</span> <span class="chip b">Persona → One-pager</span> <span class="chip c">Brief → PowerPoint</span></div><span class="go">เปิด Workshop 2 →</span></a>
+</div></section></div>
 
-<h2 id="ws1">Workshop 1 · สร้าง Knowledge Hub ของตัวเอง <span class="tag">~45 นาที</span></h2>
-<p class="sub">เป้าหมาย: รวมข้อมูล HR ไว้ที่เดียว ให้ AI ตอบพร้อมแหล่งที่มา และเห็นว่าข้อมูลชุดเดียวทำเป็น Quiz, FAQ และ Brief การตลาดได้</p>
-<h3>ขั้นตอน</h3>
-<ol>
-<li>ใน Gemini Notebook กด <b>สร้าง Notebook ใหม่</b> ตั้งชื่อ "Knowledge Hub ฟ้าใส"</li>
-<li>กด <b>เพิ่มแหล่งข้อมูล → อัปโหลดไฟล์</b> เลือกทั้ง 8 ไฟล์จาก Company Pack</li>
-<li>รอให้ขึ้นว่าอ่านครบ แล้วลอง Prompt 1.1 – 1.5 ตามลำดับ (กดปุ่ม Copy แล้ววางในช่องแชต)</li>
-<li>กดตัวเลขอ้างอิงท้ายคำตอบ เพื่อดูว่า AI หยิบมาจากไฟล์ไหน</li>
-<li>Prompt 1.5 ได้ <b>Marketing Context Brief</b> ให้กด <b>บันทึกเป็นโน้ต</b> เพราะจะใช้ต่อใน Workshop 2</li>
-</ol>
-<div id="p1"></div>
-<div class="box"><b>ลองเพิ่ม (ถ้ามีเวลา):</b> ในแผง Studio ของ Notebook กด <b>Audio Overview</b> หรือ <b>Mind Map</b> เพื่อดูว่าข้อมูลชุดเดียวกันกลายเป็นสื่ออื่นได้ทันที</div>
-<p><b>ได้กลับไป:</b> Notebook ที่ตอบพร้อมแหล่งที่มา · Quiz 5 ข้อ · FAQ ผู้สมัคร · Marketing Context Brief 1 หน้า</p>
-
-<h2 id="ws2">Workshop 2 · ทำ HR Marketing Campaign ใน Gemini <span class="tag">~90 นาที</span></h2>
-<p class="sub">เป้าหมาย: ดึง Knowledge Hub มาต่อยอดเป็นแคมเปญสรรหาคน แล้วออกมาเป็น Brief สำหรับทำ PowerPoint</p>
-<h3>เตรียมก่อนเริ่ม</h3>
-<ol>
-<li>เปิด Gemini แล้วกดปุ่ม <b>+</b> (เพิ่มไฟล์/แหล่งข้อมูล) เลือก <b>Notebook</b> ของคุณ ("Knowledge Hub ฟ้าใส")</li>
-<li>ถ้าไม่เห็นตัวเลือก Notebook ให้ <b>วาง Marketing Context Brief</b> ที่บันทึกไว้ลงในแชตแทน ได้ผลเหมือนกัน</li>
-<li>เปิดแชตใหม่ 1 แชตต่อ 1 ตำแหน่ง แล้วทำตาม Prompt 2.1 – 2.7 ตามลำดับในแชตเดิม</li>
-</ol>
-<p>ใน Prompt ที่มีวงเล็บเหลี่ยม [ ] ให้แก้เป็นของคุณ เช่น ตำแหน่ง A หรือ B</p>
-<div id="p2"></div>
-<h3>ลองหลายแบบ (เลือกอย่างน้อย 2 อย่าง แล้วเทียบผล)</h3>
-<div id="p3"></div>
-<p><b>ได้กลับไป:</b> Persona · Positioning 1 ประโยค · Hook 3 แบบ · โพสต์ 2 ช่องทาง · Campaign One-pager · โครงสไลด์ที่วางใน PowerPoint ได้เลย</p>
-
-<h3>เอาโครงสไลด์ไปทำ PowerPoint</h3>
-<ol><li>คัดลอกคำตอบจาก Prompt 2.7</li><li>วางใน Gemini แล้วสั่ง "สร้างเป็นสไลด์ใน Google Slides" หรือวางทีละหน้าใน PowerPoint</li><li>ตรวจข้อความและตัวเลขอีกรอบก่อนส่งให้ทีมหรือผู้บริหาร</li></ol>
-
-<h2 id="tips">ติดขัดทำไง</h2>
-<table>
-<tr><th>อาการ</th><th>ลองแบบนี้</th></tr>
-<tr><td>AI ตอบกว้างๆ ฟังดูเหมือนทุกบริษัท</td><td>พิมพ์: "ใช้เฉพาะข้อมูลที่อยู่ในเอกสาร แล้วยกตัวเลขหรือเหตุการณ์จริงมาอย่างน้อย 2 อย่าง"</td></tr>
-<tr><td>ได้ยาวเกินไป</td><td>พิมพ์: "สั้นลงครึ่งหนึ่ง เหลือแต่ที่คนอ่านบนมือถือแล้วเข้าใจ"</td></tr>
-<tr><td>อัปโหลดไฟล์ไม่ได้ (เครื่องบริษัทบล็อก)</td><td>เปิดจากโทรศัพท์หรือเครื่องส่วนตัว หรือวางเนื้อหาจากไฟล์ลงในช่อง "วางข้อความ" ของ Notebook</td></tr>
-<tr><td>ไม่เห็นตัวเลือก Notebook ใน Gemini</td><td>วาง Marketing Context Brief ลงในแชต Gemini โดยตรง</td></tr>
-<tr><td>ข้อมูลหาย ไม่มีในเอกสาร</td><td>ให้ AI บอกว่า "ไม่มีข้อมูลในเอกสาร" แล้วเพิ่มเป็นรายการที่ HR ต้องไปหาข้อมูลเอง</td></tr>
-</table>
+<div id="ws1" data-view hidden>
+<a class="crumb" href="#home">← กลับหน้า Hub</a><br>
+<span class="pill">Workshop 1</span>
+<h1 class="sm">Knowledge Hub<span class="th">สร้างคลังความรู้ HR ของตัวเองด้วย Gemini Notebook</span></h1>
+<p class="lede">รวมข้อมูลองค์กรไว้ที่เดียว ให้ AI ตอบอิงเอกสารพร้อมที่มา แล้วเห็นว่าข้อมูลชุดเดียวทำเป็น Quiz, FAQ และ Brief การตลาดได้</p>
+<dl class="meta"><div><dt>เวลา</dt><dd>~45 นาที</dd></div><div><dt>เครื่องมือ</dt><dd>Gemini Notebook</dd></div><div><dt>ข้อมูล</dt><dd>Company Pack 8 ไฟล์</dd></div></dl>
+<section class="blk"><h2>ภาพรวม</h2><p class="h2s">เอกสาร → Notebook → ถามและได้ที่มา → สื่ออื่นๆ → Context Brief ไปใช้ต่อ</p>
+<div class="flow"><div class="node io"><span class="k">Input</span><b>Company Pack</b><span>8 ไฟล์ .md</span></div><div class="arrow">→</div>
+<div class="node"><span class="k">1</span><b>สร้าง Notebook</b><span>อัปโหลดไฟล์</span></div><div class="arrow">→</div>
+<div class="node"><span class="k">2</span><b>ถามพร้อมที่มา</b><span>ภาพรวม · จุดแข็ง</span></div><div class="arrow">→</div>
+<div class="node"><span class="k">3</span><b>ทำเป็นสื่อ</b><span>Quiz · FAQ</span></div><div class="arrow">→</div>
+<div class="node out"><span class="k">Output</span><b>Context Brief</b><span>เก็บเป็นโน้ต ใช้ต่อ W2</span></div></div></section>
+<section class="blk"><h2>ขั้นตอน</h2><p class="h2s">ทำตามลำดับ กดปุ่ม Copy แล้ววางในช่องแชตของ Notebook</p><div class="steps" id="s1"></div>
+<div class="note">กดตัวเลขอ้างอิงท้ายคำตอบ เพื่อดูว่า AI หยิบมาจากไฟล์ไหน ถ้ามีเวลา ลองกด <b>Audio Overview</b> หรือ <b>Mind Map</b> ในแผง Studio ดู</div>
+<div class="get"><b>ได้กลับไป</b><ul><li>Notebook ที่ตอบพร้อมแหล่งที่มา</li><li>Quiz 5 ข้อ และ FAQ ผู้สมัคร</li><li>Marketing Context Brief 1 หน้า</li></ul></div></section>
 </div>
+
+<div id="ws2" data-view hidden>
+<a class="crumb" href="#home">← กลับหน้า Hub</a><br>
+<span class="pill">Workshop 2</span>
+<h1 class="sm">HR Marketing Campaign<span class="th">เอา Knowledge Hub มาต่อยอดเป็นแคมเปญใน Gemini</span></h1>
+<p class="lede">จาก Persona ไปจนถึง Campaign One-pager และโครงสไลด์ที่เอาไปวางใน PowerPoint ได้ทันที</p>
+<dl class="meta"><div><dt>เวลา</dt><dd>~90 นาที</dd></div><div><dt>เครื่องมือ</dt><dd>Gemini + Notebook จาก W1</dd></div><div><dt>ผลลัพธ์</dt><dd>One-pager + โครงสไลด์ 6 หน้า</dd></div></dl>
+<section class="blk"><h2>ภาพรวม</h2><p class="h2s">ทำต่อกันในแชตเดียว</p>
+<div class="flow"><div class="node io"><span class="k">Input</span><b>Knowledge Hub</b><span>Notebook จาก W1</span></div><div class="arrow">→</div>
+<div class="node"><span class="k">1</span><b>Persona</b><span>+ Positioning</span></div><div class="arrow">→</div>
+<div class="node"><span class="k">2</span><b>Hook + โพสต์</b><span>2 ช่องทาง</span></div><div class="arrow">→</div>
+<div class="node"><span class="k">3</span><b>ตรวจ Checklist</b><span>Swap · Fact · Tone · Privacy</span></div><div class="arrow">→</div>
+<div class="node out"><span class="k">Output</span><b>One-pager + สไลด์</b><span>พร้อมเสนอ</span></div></div></section>
+<section class="blk"><h2>ก่อนเริ่ม</h2>
+<div class="steps"><div class="step"><div class="n">0</div><div><h3>แนบ Notebook ใน Gemini</h3></div><div class="body"><p>เปิด Gemini กดปุ่ม <b>+</b> แล้วเลือก Notebook "Knowledge Hub ฟ้าใส" ถ้าไม่เห็นตัวเลือกนี้ ให้วาง Marketing Context Brief จาก W1 ลงในแชตแทน ได้ผลเหมือนกัน</p><p>เปิดแชตใหม่ 1 แชตต่อ 1 ตำแหน่ง ส่วน [ ] ใน prompt ให้แก้เป็นของคุณ</p></div></div></div></section>
+<section class="blk"><h2>ขั้นตอน</h2><p class="h2s">ทำต่อกันในแชตเดียว</p><div class="steps" id="s2"></div></section>
+<section class="blk"><h2>ลองหลายแบบ</h2><p class="h2s">เลือกอย่างน้อย 2 อย่าง แล้วเทียบผลกับของเดิม</p><div class="two" id="s3"></div>
+<div class="get"><b>ได้กลับไป</b><ul><li>Persona · Positioning · Hook 3 แบบ · โพสต์ 2 ช่องทาง</li><li>Campaign One-pager และแผน 30 วัน</li><li>โครงสไลด์ 6 หน้าสำหรับวางใน PowerPoint หรือสั่งสร้างใน Google Slides</li></ul></div></section>
+<section class="blk"><h2>ติดขัดทำไง</h2><table>
+<tr><th>อาการ</th><th>ลองแบบนี้</th></tr>
+<tr><td>AI ตอบกว้างๆ เหมือนทุกบริษัท</td><td>พิมพ์: "ใช้เฉพาะข้อมูลในเอกสาร แล้วยกตัวเลขหรือเหตุการณ์จริงอย่างน้อย 2 อย่าง"</td></tr>
+<tr><td>ยาวเกินไป</td><td>พิมพ์: "สั้นลงครึ่งหนึ่ง เหลือแต่ที่คนอ่านบนมือถือแล้วเข้าใจ"</td></tr>
+<tr><td>อัปโหลดไฟล์ไม่ได้ (เครื่องบริษัทบล็อก)</td><td>ใช้เครื่องส่วนตัว หรือวางเนื้อหาใน "วางข้อความ" ของ Notebook</td></tr>
+<tr><td>ข้อมูลที่ต้องการไม่มีในเอกสาร</td><td>ให้ AI ตอบว่า "ไม่มีข้อมูลในเอกสาร" แล้วจดเป็นสิ่งที่ HR ต้องไปหาเพิ่ม</td></tr></table></section>
+</div>
+</main>
 <script>
-const P1=[
-["1.1 ภาพรวมองค์กร","สรุปองค์กรนี้ใน 5 บรรทัด สำหรับคนที่ไม่เคยรู้จักบริษัทมาก่อน ตอบจากเอกสารเท่านั้น และบอกว่าแต่ละข้อมาจากไฟล์ไหน"],
-["1.2 จุดแข็งในฐานะนายจ้าง","หาจุดแข็งของบริษัทในฐานะนายจ้าง 5 ข้อ แต่ละข้อต้องมีหลักฐานจริงในเอกสาร (ตัวเลข เหตุการณ์ หรือคำพูดพนักงาน) ไม่ใช้คำกว้างๆ อย่าง \"เหมือนครอบครัว\" หรือ \"ทำงานเป็นทีม\" โดยไม่มีหลักฐาน"],
-["1.3 ทำ Quiz","สร้างควิซ 5 ข้อสำหรับพนักงานใหม่ เรื่องสวัสดิการและค่านิยมของบริษัท เป็นปรนัย 4 ตัวเลือก พร้อมเฉลยและบอกที่มาจากไฟล์ไหน"],
-["1.4 ทำ FAQ ผู้สมัคร","เขียน FAQ 8 ข้อ ที่ผู้สมัครตำแหน่ง [ช่างเทคนิคระบบคลังอัตโนมัติ หรือ นักวิเคราะห์ข้อมูล] มักถามก่อนตัดสินใจสมัคร ตอบสั้น ภาษาพูด ใช้ข้อมูลจากเอกสารเท่านั้น ข้อไหนไม่มีข้อมูลให้ตอบว่า \"ยังไม่มีข้อมูล\""],
-["1.5 สรุป Marketing Context Brief (สำคัญ)","สรุปเป็น Marketing Context Brief 1 หน้า สำหรับทีมที่จะทำการตลาดสรรหาคนตำแหน่ง [A หรือ B] ใช้หัวข้อนี้:\n1) บริษัทคือใคร (3 บรรทัด)\n2) ตำแหน่งนี้ทำอะไรจริงๆ และใครเหมาะ\n3) จุดแข็ง 5 ข้อพร้อมหลักฐาน\n4) สิ่งที่ผู้สมัครมักเข้าใจผิดหรือกังวล\n5) สวัสดิการที่เกี่ยวกับกลุ่มนี้\n6) น้ำเสียงของบริษัท (ดูจากค่านิยมและคำพูดพนักงาน)\n7) ข้อมูลที่ยังไม่มี ต้องไปหาเพิ่ม\nใช้เฉพาะข้อมูลในเอกสาร"]];
-const P2=[
-["2.1 Persona","จาก Knowledge Hub ช่วยสร้าง Persona ของผู้สมัครตำแหน่ง [A หรือ B] 1 คน ได้แก่ อายุและช่วงชีวิต · สิ่งที่เขาอยากได้จากงาน · สิ่งที่เขากังวลหรือเข้าใจผิดเกี่ยวกับบริษัทแบบเรา · ช่องทางที่เขาใช้ดูข่าวสารเรื่องงาน · และ \"So what\" ว่าเราควรบอกอะไรเขา ระบุว่าข้อไหนมีหลักฐานในเอกสาร ข้อไหนเป็นสมมติฐาน"],
-["2.2 Positioning 1 ประโยค","ช่วยเขียน Positioning ของบริษัทในฐานะนายจ้างสำหรับ Persona นี้ 3 แบบ ในรูปแบบ \"สำหรับ [Persona] ที่ [ต้องการ] เราคือ [จุดต่าง] เพราะ [หลักฐานจริง]\" แล้วแนะนำว่าแบบไหนดีที่สุดและเพราะอะไร"],
-["2.3 Hook 3 แบบ","เลือก Positioning แบบที่ [1/2/3] แล้วเขียน Hook เปิดโพสต์ 3 แบบ: (ก) เริ่มจากความเข้าใจผิดของผู้สมัคร (ข) เริ่มจากตัวเลขจริงในเอกสาร (ค) เริ่มจากคำพูดหรือฉากจริงของพนักงาน แต่ละแบบไม่เกิน 15 คำ"],
-["2.4 โพสต์ 2 ช่องทาง","จาก Hook แบบ [ก/ข/ค] เขียนคอนเทนต์ 2 ชิ้น: 1) Facebook โพสต์ภาพ ไม่เกิน 120 คำ 2) TikTok/Reels คลิป 30 วินาที (Hook 3 วิแรก · โครงเล่า · Shot List ถ่ายด้วยมือถือ · Caption) ใช้ข้อมูลจริงในเอกสารเท่านั้น ห้ามคำว่า \"องค์กรชั้นนำ\" \"เหมือนครอบครัว\" \"ทำงานเป็นทีม\""],
-["2.5 ตรวจด้วย AI Checklist","ตรวจโพสต์ทั้ง 2 ชิ้นด้วย 4 ข้อ: 1) Swap Test: ถ้าเปลี่ยนชื่อบริษัทเป็นที่อื่น ยังใช้ได้ไหม 2) Fact: ทุกตัวเลขและคำกล่าวอ้างมีในเอกสารไหม 3) Tone: ตรงกับน้ำเสียงบริษัทไหม 4) Privacy: มีข้อมูลที่ระบุตัวบุคคลไหม แล้วแก้ข้อที่ไม่ผ่านให้เลย"],
-["2.6 Campaign One-pager","รวมทั้งหมดเป็น Campaign One-pager 5 ช่อง: 1) Talent เป้าหมาย 2) Key Message + Proof Point 3) Content 3 ชิ้น (ชิ้นละ 1 บรรทัด: Hook + Format) 4) ช่องทางและหน้าที่ของแต่ละช่อง 5) วัดผลจาก 3 ตัวเลข: ผู้สมัครตรงสเปก · รู้จักเราจากไหน · ยังอยู่หลังผ่านโปร ตามด้วยแผน 30 วัน ที่ทีม HR 2 คนทำไหว ไม่เติมตัวเลขผลลัพธ์ที่ไม่มีในข้อมูล"],
-["2.7 Brief → PowerPoint","แปลง Campaign One-pager เป็นโครงสไลด์ 6 หน้า สำหรับเสนอผู้บริหารให้อนุมัติ: ต่อหน้าให้ระบุ หัวข้อ (เป็นประโยคบอกสิ่งที่ค้นพบ) · bullet ไม่เกิน 3 ข้อ · ภาพหรือกราฟที่ควรใช้ · และสิ่งที่ผู้พูดควรพูด 1–2 ประโยค หน้าสุดท้ายคือสิ่งที่ขออนุมัติและงบ/คนที่ต้องใช้ (ถ้าไม่มีข้อมูลให้ใส่ [รอระบุ])"]];
-const P3=[
-["ลองเปลี่ยนโทน","เขียนโพสต์ Facebook เดิมใหม่ 3 โทน: จริงจังเป็นทางการ · เป็นกันเองแบบพี่ชวนน้อง · ตลกเบาๆ แล้วบอกว่าโทนไหนเหมาะกับ Persona นี้ที่สุด"],
-["ลองเปลี่ยนคนที่คุยด้วย","สร้าง Persona อีกกลุ่ม: [นักศึกษาใกล้จบ / คนที่ทำงานอยู่แล้วอยากย้าย / ผู้ปกครองของผู้สมัคร] แล้วเขียน Hook ใหม่ให้เขา เทียบกับ Persona เดิมว่าต่างกันตรงไหน"],
-["ลองเปลี่ยนช่องทาง","เอา Key Message เดิมไปทำ 3 ช่องทาง: LinkedIn · LINE OA · Instagram Carousel 5 ภาพ ปรับมุมเปิดและความยาวให้เหมาะกับแต่ละช่องทาง ห้ามก๊อปข้อความเดียวกัน"],
+const S1=[
+["ภาพรวมองค์กร","เช็กว่า AI เข้าใจบริษัทตรงไหม","สรุปองค์กรนี้ใน 5 บรรทัด สำหรับคนที่ไม่เคยรู้จักบริษัทมาก่อน ตอบจากเอกสารเท่านั้น และบอกว่าแต่ละข้อมาจากไฟล์ไหน"],
+["จุดแข็งในฐานะนายจ้าง","เอาแต่ที่มีหลักฐาน ไม่เอาคำกว้างๆ","หาจุดแข็งของบริษัทในฐานะนายจ้าง 5 ข้อ แต่ละข้อต้องมีหลักฐานจริงในเอกสาร (ตัวเลข เหตุการณ์ หรือคำพูดพนักงาน) ไม่ใช้คำกว้างๆ อย่าง \"เหมือนครอบครัว\" หรือ \"ทำงานเป็นทีม\" โดยไม่มีหลักฐาน"],
+["ทำ Quiz จากข้อมูลชุดเดียวกัน","ข้อมูลเดิม เปลี่ยนเป็นสื่อใหม่","สร้างควิซ 5 ข้อสำหรับพนักงานใหม่ เรื่องสวัสดิการและค่านิยมของบริษัท เป็นปรนัย 4 ตัวเลือก พร้อมเฉลยและบอกที่มาจากไฟล์ไหน"],
+["ทำ FAQ ผู้สมัคร","เปลี่ยนตำแหน่งในวงเล็บเป็นตำแหน่งที่คุณเลือก","เขียน FAQ 8 ข้อ ที่ผู้สมัครตำแหน่ง [ช่างเทคนิคระบบคลังอัตโนมัติ หรือ นักวิเคราะห์ข้อมูล] มักถามก่อนตัดสินใจสมัคร ตอบสั้น ภาษาพูด ใช้ข้อมูลจากเอกสารเท่านั้น ข้อไหนไม่มีข้อมูลให้ตอบว่า \"ยังไม่มีข้อมูล\""],
+["สรุป Marketing Context Brief (สำคัญ)","เสร็จแล้วกด บันทึกเป็นโน้ต เพราะจะใช้ต่อใน Workshop 2","สรุปเป็น Marketing Context Brief 1 หน้า สำหรับทีมที่จะทำการตลาดสรรหาคนตำแหน่ง [A หรือ B] ใช้หัวข้อนี้:\n1) บริษัทคือใคร (3 บรรทัด)\n2) ตำแหน่งนี้ทำอะไรจริงๆ และใครเหมาะ\n3) จุดแข็ง 5 ข้อพร้อมหลักฐาน\n4) สิ่งที่ผู้สมัครมักเข้าใจผิดหรือกังวล\n5) สวัสดิการที่เกี่ยวกับกลุ่มนี้\n6) น้ำเสียงของบริษัท (ดูจากค่านิยมและคำพูดพนักงาน)\n7) ข้อมูลที่ยังไม่มี ต้องไปหาเพิ่ม\nใช้เฉพาะข้อมูลในเอกสาร"]];
+const S1pre=[["สร้าง Notebook ใหม่","ตั้งชื่อ \"Knowledge Hub ฟ้าใส\" แล้วกด เพิ่มแหล่งข้อมูล → อัปโหลดไฟล์ เลือกทั้ง 8 ไฟล์จาก Company Pack รอให้อ่านครบ"]];
+const S2=[
+["สร้าง Persona","แยกสิ่งที่มีหลักฐานออกจากสมมติฐาน","จาก Knowledge Hub ช่วยสร้าง Persona ของผู้สมัครตำแหน่ง [A หรือ B] 1 คน ได้แก่ อายุและช่วงชีวิต · สิ่งที่เขาอยากได้จากงาน · สิ่งที่เขากังวลหรือเข้าใจผิดเกี่ยวกับบริษัทแบบเรา · ช่องทางที่เขาใช้ดูข่าวสารเรื่องงาน · และ \"So what\" ว่าเราควรบอกอะไรเขา ระบุว่าข้อไหนมีหลักฐานในเอกสาร ข้อไหนเป็นสมมติฐาน"],
+["เขียน Positioning 1 ประโยค","ได้ 3 แบบ แล้วเลือก 1","ช่วยเขียน Positioning ของบริษัทในฐานะนายจ้างสำหรับ Persona นี้ 3 แบบ ในรูปแบบ \"สำหรับ [Persona] ที่ [ต้องการ] เราคือ [จุดต่าง] เพราะ [หลักฐานจริง]\" แล้วแนะนำว่าแบบไหนดีที่สุดและเพราะอะไร"],
+["คิด Hook 3 แบบ","เลือกเลขของ Positioning ที่ชอบแทน [1/2/3]","เลือก Positioning แบบที่ [1/2/3] แล้วเขียน Hook เปิดโพสต์ 3 แบบ: (ก) เริ่มจากความเข้าใจผิดของผู้สมัคร (ข) เริ่มจากตัวเลขจริงในเอกสาร (ค) เริ่มจากคำพูดหรือฉากจริงของพนักงาน แต่ละแบบไม่เกิน 15 คำ"],
+["เขียนโพสต์ 2 ช่องทาง","เลือก Hook ที่ชอบแทน [ก/ข/ค]","จาก Hook แบบ [ก/ข/ค] เขียนคอนเทนต์ 2 ชิ้น: 1) Facebook โพสต์ภาพ ไม่เกิน 120 คำ 2) TikTok/Reels คลิป 30 วินาที (Hook 3 วิแรก · โครงเล่า · Shot List ถ่ายด้วยมือถือ · Caption) ใช้ข้อมูลจริงในเอกสารเท่านั้น ห้ามคำว่า \"องค์กรชั้นนำ\" \"เหมือนครอบครัว\" \"ทำงานเป็นทีม\""],
+["ตรวจด้วย AI Checklist","4 ข้อ: Swap · Fact · Tone · Privacy","ตรวจโพสต์ทั้ง 2 ชิ้นด้วย 4 ข้อ: 1) Swap Test: ถ้าเปลี่ยนชื่อบริษัทเป็นที่อื่น ยังใช้ได้ไหม 2) Fact: ทุกตัวเลขและคำกล่าวอ้างมีในเอกสารไหม 3) Tone: ตรงกับน้ำเสียงบริษัทไหม 4) Privacy: มีข้อมูลที่ระบุตัวบุคคลไหม แล้วแก้ข้อที่ไม่ผ่านให้เลย"],
+["รวมเป็น Campaign One-pager","5 ช่อง + แผน 30 วัน","รวมทั้งหมดเป็น Campaign One-pager 5 ช่อง: 1) Talent เป้าหมาย 2) Key Message + Proof Point 3) Content 3 ชิ้น (ชิ้นละ 1 บรรทัด: Hook + Format) 4) ช่องทางและหน้าที่ของแต่ละช่อง 5) วัดผลจาก 3 ตัวเลข: ผู้สมัครตรงสเปก · รู้จักเราจากไหน · ยังอยู่หลังผ่านโปร ตามด้วยแผน 30 วัน ที่ทีม HR 2 คนทำไหว ไม่เติมตัวเลขผลลัพธ์ที่ไม่มีในข้อมูล"],
+["แปลงเป็นโครงสไลด์ PowerPoint","เอาคำตอบไปวางใน PowerPoint หรือสั่ง Gemini สร้างเป็น Google Slides แล้วตรวจข้อความอีกรอบ","แปลง Campaign One-pager เป็นโครงสไลด์ 6 หน้า สำหรับเสนอผู้บริหารให้อนุมัติ: ต่อหน้าให้ระบุ หัวข้อ (เป็นประโยคบอกสิ่งที่ค้นพบ) · bullet ไม่เกิน 3 ข้อ · ภาพหรือกราฟที่ควรใช้ · และสิ่งที่ผู้พูดควรพูด 1–2 ประโยค หน้าสุดท้ายคือสิ่งที่ขออนุมัติและงบ/คนที่ต้องใช้ (ถ้าไม่มีข้อมูลให้ใส่ [รอระบุ])"]];
+const S3=[
+["เปลี่ยนโทน","เขียนโพสต์ Facebook เดิมใหม่ 3 โทน: จริงจังเป็นทางการ · เป็นกันเองแบบพี่ชวนน้อง · ตลกเบาๆ แล้วบอกว่าโทนไหนเหมาะกับ Persona นี้ที่สุด"],
+["เปลี่ยนคนที่คุยด้วย","สร้าง Persona อีกกลุ่ม: [นักศึกษาใกล้จบ / คนที่ทำงานอยู่แล้วอยากย้าย / ผู้ปกครองของผู้สมัคร] แล้วเขียน Hook ใหม่ให้เขา เทียบกับ Persona เดิมว่าต่างกันตรงไหน"],
+["เปลี่ยนช่องทาง","เอา Key Message เดิมไปทำ 3 ช่องทาง: LinkedIn · LINE OA · Instagram Carousel 5 ภาพ ปรับมุมเปิดและความยาวให้เหมาะกับแต่ละช่องทาง ห้ามก๊อปข้อความเดียวกัน"],
 ["ซ่อมประกาศงานเดิม","นี่คือประกาศงานเดิมของบริษัท (วางเนื้อหาไฟล์ 08-old-job-post) วิเคราะห์ว่าทำไมได้ผู้สมัครน้อย แล้วเขียนใหม่ให้ตรง Persona โดยใช้หลักฐานจริงจาก Knowledge Hub"]];
-function render(id,arr){const el=document.getElementById(id);arr.forEach(([t,p])=>{const d=document.createElement('div');d.className='p';
-d.innerHTML='<div class="t"><span></span><button>Copy</button></div><pre></pre>';
-d.querySelector('span').textContent=t;d.querySelector('pre').textContent=p;
-const b=d.querySelector('button');b.onclick=()=>{navigator.clipboard.writeText(p);b.textContent='Copied';b.className='ok';setTimeout(()=>{b.textContent='Copy';b.className=''},1500)};el.appendChild(d)})}
-render('p1',P1);render('p2',P2);render('p3',P3);
+function prompt(p){const d=document.createElement('div');d.className='prompt';d.innerHTML='<div class="ph"><span>Prompt</span><button class="cp">Copy</button></div><pre></pre>';
+d.querySelector('pre').textContent=p;const b=d.querySelector('button');b.onclick=()=>{navigator.clipboard.writeText(p);b.textContent='Copied';b.classList.add('ok');setTimeout(()=>{b.textContent='Copy';b.classList.remove('ok')},1500)};return d}
+function steps(id,list,start,pre){const el=document.getElementById(id);let n=start;
+(pre||[]).forEach(([t,d])=>{const s=document.createElement('div');s.className='step';s.innerHTML='<div class="n">'+n+'</div><div><h3></h3></div><div class="body"><p></p></div>';s.querySelector('h3').textContent=t;s.querySelector('p').textContent=d;el.appendChild(s);n++});
+list.forEach(([t,d,p])=>{const s=document.createElement('div');s.className='step';s.innerHTML='<div class="n">'+n+'</div><div><h3></h3></div><div class="body"><p></p></div>';
+s.querySelector('h3').textContent=t;s.querySelector('p').textContent=d;s.querySelector('.body').appendChild(prompt(p));el.appendChild(s);n++})}
+steps('s1',S1,1,S1pre);steps('s2',S2,1);
+S3.forEach(([t,p])=>{const m=document.createElement('div');m.className='mini';m.innerHTML='<h3></h3>';m.querySelector('h3').textContent=t;m.appendChild(prompt(p));document.getElementById('s3').appendChild(m)});
+function route(){const h=(location.hash||'#home').slice(1);const v=['home','ws1','ws2'].includes(h)?h:'home';
+document.querySelectorAll('[data-view]').forEach(e=>e.hidden=e.id!==v);document.querySelectorAll('.tnav a').forEach(a=>a.classList.toggle('on',a.dataset.v===v));window.scrollTo(0,0)}
+addEventListener('hashchange',route);route();
 </script></body></html>
