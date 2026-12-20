@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HR Marketing · Workshop Hub</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&family=Anuphan:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#141414;--mute:#666;--line:#ddd;--bg:#fff;--soft:#f6f6f4}
+*{box-sizing:border-box}body{margin:0;font:16px/1.65 Poppins,Anuphan,Arial,sans-serif;color:var(--ink);background:var(--bg)}
+.w{max-width:860px;margin:0 auto;padding:32px 20px 80px}
+h1{font-size:28px;margin:0 0 6px}h2{font-size:22px;margin:48px 0 6px;padding-top:24px;border-top:1px solid var(--line)}h3{font-size:16px;margin:28px 0 8px}
+.sub{color:var(--mute);margin:0 0 16px}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0}nav a{border:1px solid var(--ink);padding:6px 14px;border-radius:999px;color:var(--ink);text-decoration:none;font-size:14px}
+nav a:hover{background:var(--ink);color:#fff}
+.box{border:1px solid var(--line);padding:14px 18px;margin:12px 0;background:var(--soft)}
+.p{border:1px solid var(--ink);margin:14px 0;background:#fff}
+.p .t{display:flex;justify-content:space-between;align-items:center;padding:8px 14px;border-bottom:1px solid var(--line);font-weight:600;font-size:14px}
+.p pre{margin:0;padding:14px;white-space:pre-wrap;font:inherit;font-size:15px}
+button{font:inherit;font-size:13px;border:1px solid var(--ink);background:#fff;padding:3px 12px;cursor:pointer}
+button:hover,button.ok{background:var(--ink);color:#fff}
+ol,ul{padding-left:22px}li{margin:4px 0}
+a.dl{display:inline-block;border:1px solid var(--ink);padding:8px 16px;color:var(--ink);text-decoration:none;font-weight:600}
+a.dl:hover{background:var(--ink);color:#fff}
+.tag{font-size:12px;color:var(--mute)}
+table{border-collapse:collapse;width:100%;font-size:14px}td,th{border:1px solid var(--line);padding:6px 10px;text-align:left}
+.crimson{color:#c1121f}
+</style></head><body><div class="w">
+<h1>HR Marketing · Workshop Hub<span class="crimson">.</span></h1>
+<p class="sub">2 Workshop · ใช้ Gemini Notebook + Gemini · ทุกอย่างในหน้านี้ copy แล้ววางได้เลย</p>
+<nav><a href="#start">เริ่มต้น</a><a href="#ws1">Workshop 1 · Knowledge Hub</a><a href="#ws2">Workshop 2 · Campaign</a><a href="#tips">ติดขัดทำไง</a></nav>
+
+<h2 id="start">เริ่มต้น (5 นาที)</h2>
+<ol>
+<li>ล็อกอิน Google ของตัวเอง แล้วเปิด Gemini Notebook (notebooklm.google.com) กับ Gemini (gemini.google.com) ไว้ 2 แท็บ</li>
+<li>ดาวน์โหลดชุดข้อมูลบริษัทสมมติ แล้วแตก zip ไว้ในเครื่อง</li>
+</ol>
+<p><a class="dl" href="downloads/company-pack.zip">ดาวน์โหลด Company Pack (zip, 8 ไฟล์)</a></p>
+<div class="box"><b>บริษัทสมมติ: ฟ้าใส โลจิสติกส์</b> (พนักงาน 620 คน) ข้อมูลทั้งหมดแต่งขึ้นเพื่อใช้ในคลาส ไม่ใช่บริษัทจริง<br>
+ตำแหน่งที่หายาก 2 ตำแหน่ง ให้เลือก 1 อย่าง: <b>A) ช่างเทคนิคระบบคลังอัตโนมัติ</b> หรือ <b>B) นักวิเคราะห์ข้อมูลโลจิสติกส์</b><br>
+<span class="tag">ในคลาสใช้เฉพาะข้อมูลชุดนี้ ไม่ต้องใส่ข้อมูลพนักงานหรือผู้สมัครจริงของบริษัทตัวเอง</span></div>
+
+<h2 id="ws1">Workshop 1 · สร้าง Knowledge Hub ของตัวเอง <span class="tag">~45 นาที</span></h2>
+<p class="sub">เป้าหมาย: รวมข้อมูล HR ไว้ที่เดียว ให้ AI ตอบพร้อมแหล่งที่มา และเห็นว่าข้อมูลชุดเดียวทำเป็น Quiz, FAQ และ Brief การตลาดได้</p>
+<h3>ขั้นตอน</h3>
+<ol>
+<li>ใน Gemini Notebook กด <b>สร้าง Notebook ใหม่</b> ตั้งชื่อ "Knowledge Hub ฟ้าใส"</li>
+<li>กด <b>เพิ่มแหล่งข้อมูล → อัปโหลดไฟล์</b> เลือกทั้ง 8 ไฟล์จาก Company Pack</li>
+<li>รอให้ขึ้นว่าอ่านครบ แล้วลอง Prompt 1.1 – 1.5 ตามลำดับ (กดปุ่ม Copy แล้ววางในช่องแชต)</li>
+<li>กดตัวเลขอ้างอิงท้ายคำตอบ เพื่อดูว่า AI หยิบมาจากไฟล์ไหน</li>
+<li>Prompt 1.5 ได้ <b>Marketing Context Brief</b> ให้กด <b>บันทึกเป็นโน้ต</b> เพราะจะใช้ต่อใน Workshop 2</li>
+</ol>
+<div id="p1"></div>
+<div class="box"><b>ลองเพิ่ม (ถ้ามีเวลา):</b> ในแผง Studio ของ Notebook กด <b>Audio Overview</b> หรือ <b>Mind Map</b> เพื่อดูว่าข้อมูลชุดเดียวกันกลายเป็นสื่ออื่นได้ทันที</div>
+<p><b>ได้กลับไป:</b> Notebook ที่ตอบพร้อมแหล่งที่มา · Quiz 5 ข้อ · FAQ ผู้สมัคร · Marketing Context Brief 1 หน้า</p>
+
+<h2 id="ws2">Workshop 2 · ทำ HR Marketing Campaign ใน Gemini <span class="tag">~90 นาที</span></h2>
+<p class="sub">เป้าหมาย: ดึง Knowledge Hub มาต่อยอดเป็นแคมเปญสรรหาคน แล้วออกมาเป็น Brief สำหรับทำ PowerPoint</p>
+<h3>เตรียมก่อนเริ่ม</h3>
+<ol>
+<li>เปิด Gemini แล้วกดปุ่ม <b>+</b> (เพิ่มไฟล์/แหล่งข้อมูล) เลือก <b>Notebook</b> ของคุณ ("Knowledge Hub ฟ้าใส")</li>
+<li>ถ้าไม่เห็นตัวเลือก Notebook ให้ <b>วาง Marketing Context Brief</b> ที่บันทึกไว้ลงในแชตแทน ได้ผลเหมือนกัน</li>
+<li>เปิดแชตใหม่ 1 แชตต่อ 1 ตำแหน่ง แล้วทำตาม Prompt 2.1 – 2.7 ตามลำดับในแชตเดิม</li>
+</ol>
+<p>ใน Prompt ที่มีวงเล็บเหลี่ยม [ ] ให้แก้เป็นของคุณ เช่น ตำแหน่ง A หรือ B</p>
+<div id="p2"></div>
+<h3>ลองหลายแบบ (เลือกอย่างน้อย 2 อย่าง แล้วเทียบผล)</h3>
+<div id="p3"></div>
+<p><b>ได้กลับไป:</b> Persona · Positioning 1 ประโยค · Hook 3 แบบ · โพสต์ 2 ช่องทาง · Campaign One-pager · โครงสไลด์ที่วางใน PowerPoint ได้เลย</p>
+
+<h3>เอาโครงสไลด์ไปทำ PowerPoint</h3>
+<ol><li>คัดลอกคำตอบจาก Prompt 2.7</li><li>วางใน Gemini แล้วสั่ง "สร้างเป็นสไลด์ใน Google Slides" หรือวางทีละหน้าใน PowerPoint</li><li>ตรวจข้อความและตัวเลขอีกรอบก่อนส่งให้ทีมหรือผู้บริหาร</li></ol>
+
+<h2 id="tips">ติดขัดทำไง</h2>
+<table>
+<tr><th>อาการ</th><th>ลองแบบนี้</th></tr>
+<tr><td>AI ตอบกว้างๆ ฟังดูเหมือนทุกบริษัท</td><td>พิมพ์: "ใช้เฉพาะข้อมูลที่อยู่ในเอกสาร แล้วยกตัวเลขหรือเหตุการณ์จริงมาอย่างน้อย 2 อย่าง"</td></tr>
+<tr><td>ได้ยาวเกินไป</td><td>พิมพ์: "สั้นลงครึ่งหนึ่ง เหลือแต่ที่คนอ่านบนมือถือแล้วเข้าใจ"</td></tr>
+<tr><td>อัปโหลดไฟล์ไม่ได้ (เครื่องบริษัทบล็อก)</td><td>เปิดจากโทรศัพท์หรือเครื่องส่วนตัว หรือวางเนื้อหาจากไฟล์ลงในช่อง "วางข้อความ" ของ Notebook</td></tr>
+<tr><td>ไม่เห็นตัวเลือก Notebook ใน Gemini</td><td>วาง Marketing Context Brief ลงในแชต Gemini โดยตรง</td></tr>
+<tr><td>ข้อมูลหาย ไม่มีในเอกสาร</td><td>ให้ AI บอกว่า "ไม่มีข้อมูลในเอกสาร" แล้วเพิ่มเป็นรายการที่ HR ต้องไปหาข้อมูลเอง</td></tr>
+</table>
+</div>
+<script>
+const P1=[
+["1.1 ภาพรวมองค์กร","สรุปองค์กรนี้ใน 5 บรรทัด สำหรับคนที่ไม่เคยรู้จักบริษัทมาก่อน ตอบจากเอกสารเท่านั้น และบอกว่าแต่ละข้อมาจากไฟล์ไหน"],
+["1.2 จุดแข็งในฐานะนายจ้าง","หาจุดแข็งของบริษัทในฐานะนายจ้าง 5 ข้อ แต่ละข้อต้องมีหลักฐานจริงในเอกสาร (ตัวเลข เหตุการณ์ หรือคำพูดพนักงาน) ไม่ใช้คำกว้างๆ อย่าง \"เหมือนครอบครัว\" หรือ \"ทำงานเป็นทีม\" โดยไม่มีหลักฐาน"],
+["1.3 ทำ Quiz","สร้างควิซ 5 ข้อสำหรับพนักงานใหม่ เรื่องสวัสดิการและค่านิยมของบริษัท เป็นปรนัย 4 ตัวเลือก พร้อมเฉลยและบอกที่มาจากไฟล์ไหน"],
+["1.4 ทำ FAQ ผู้สมัคร","เขียน FAQ 8 ข้อ ที่ผู้สมัครตำแหน่ง [ช่างเทคนิคระบบคลังอัตโนมัติ หรือ นักวิเคราะห์ข้อมูล] มักถามก่อนตัดสินใจสมัคร ตอบสั้น ภาษาพูด ใช้ข้อมูลจากเอกสารเท่านั้น ข้อไหนไม่มีข้อมูลให้ตอบว่า \"ยังไม่มีข้อมูล\""],
+["1.5 สรุป Marketing Context Brief (สำคัญ)","สรุปเป็น Marketing Context Brief 1 หน้า สำหรับทีมที่จะทำการตลาดสรรหาคนตำแหน่ง [A หรือ B] ใช้หัวข้อนี้:\n1) บริษัทคือใคร (3 บรรทัด)\n2) ตำแหน่งนี้ทำอะไรจริงๆ และใครเหมาะ\n3) จุดแข็ง 5 ข้อพร้อมหลักฐาน\n4) สิ่งที่ผู้สมัครมักเข้าใจผิดหรือกังวล\n5) สวัสดิการที่เกี่ยวกับกลุ่มนี้\n6) น้ำเสียงของบริษัท (ดูจากค่านิยมและคำพูดพนักงาน)\n7) ข้อมูลที่ยังไม่มี ต้องไปหาเพิ่ม\nใช้เฉพาะข้อมูลในเอกสาร"]];
+const P2=[
+["2.1 Persona","จาก Knowledge Hub ช่วยสร้าง Persona ของผู้สมัครตำแหน่ง [A หรือ B] 1 คน ได้แก่ อายุและช่วงชีวิต · สิ่งที่เขาอยากได้จากงาน · สิ่งที่เขากังวลหรือเข้าใจผิดเกี่ยวกับบริษัทแบบเรา · ช่องทางที่เขาใช้ดูข่าวสารเรื่องงาน · และ \"So what\" ว่าเราควรบอกอะไรเขา ระบุว่าข้อไหนมีหลักฐานในเอกสาร ข้อไหนเป็นสมมติฐาน"],
+["2.2 Positioning 1 ประโยค","ช่วยเขียน Positioning ของบริษัทในฐานะนายจ้างสำหรับ Persona นี้ 3 แบบ ในรูปแบบ \"สำหรับ [Persona] ที่ [ต้องการ] เราคือ [จุดต่าง] เพราะ [หลักฐานจริง]\" แล้วแนะนำว่าแบบไหนดีที่สุดและเพราะอะไร"],
+["2.3 Hook 3 แบบ","เลือก Positioning แบบที่ [1/2/3] แล้วเขียน Hook เปิดโพสต์ 3 แบบ: (ก) เริ่มจากความเข้าใจผิดของผู้สมัคร (ข) เริ่มจากตัวเลขจริงในเอกสาร (ค) เริ่มจากคำพูดหรือฉากจริงของพนักงาน แต่ละแบบไม่เกิน 15 คำ"],
+["2.4 โพสต์ 2 ช่องทาง","จาก Hook แบบ [ก/ข/ค] เขียนคอนเทนต์ 2 ชิ้น: 1) Facebook โพสต์ภาพ ไม่เกิน 120 คำ 2) TikTok/Reels คลิป 30 วินาที (Hook 3 วิแรก · โครงเล่า · Shot List ถ่ายด้วยมือถือ · Caption) ใช้ข้อมูลจริงในเอกสารเท่านั้น ห้ามคำว่า \"องค์กรชั้นนำ\" \"เหมือนครอบครัว\" \"ทำงานเป็นทีม\""],
+["2.5 ตรวจด้วย AI Checklist","ตรวจโพสต์ทั้ง 2 ชิ้นด้วย 4 ข้อ: 1) Swap Test: ถ้าเปลี่ยนชื่อบริษัทเป็นที่อื่น ยังใช้ได้ไหม 2) Fact: ทุกตัวเลขและคำกล่าวอ้างมีในเอกสารไหม 3) Tone: ตรงกับน้ำเสียงบริษัทไหม 4) Privacy: มีข้อมูลที่ระบุตัวบุคคลไหม แล้วแก้ข้อที่ไม่ผ่านให้เลย"],
+["2.6 Campaign One-pager","รวมทั้งหมดเป็น Campaign One-pager 5 ช่อง: 1) Talent เป้าหมาย 2) Key Message + Proof Point 3) Content 3 ชิ้น (ชิ้นละ 1 บรรทัด: Hook + Format) 4) ช่องทางและหน้าที่ของแต่ละช่อง 5) วัดผลจาก 3 ตัวเลข: ผู้สมัครตรงสเปก · รู้จักเราจากไหน · ยังอยู่หลังผ่านโปร ตามด้วยแผน 30 วัน ที่ทีม HR 2 คนทำไหว ไม่เติมตัวเลขผลลัพธ์ที่ไม่มีในข้อมูล"],
+["2.7 Brief → PowerPoint","แปลง Campaign One-pager เป็นโครงสไลด์ 6 หน้า สำหรับเสนอผู้บริหารให้อนุมัติ: ต่อหน้าให้ระบุ หัวข้อ (เป็นประโยคบอกสิ่งที่ค้นพบ) · bullet ไม่เกิน 3 ข้อ · ภาพหรือกราฟที่ควรใช้ · และสิ่งที่ผู้พูดควรพูด 1–2 ประโยค หน้าสุดท้ายคือสิ่งที่ขออนุมัติและงบ/คนที่ต้องใช้ (ถ้าไม่มีข้อมูลให้ใส่ [รอระบุ])"]];
+const P3=[
+["ลองเปลี่ยนโทน","เขียนโพสต์ Facebook เดิมใหม่ 3 โทน: จริงจังเป็นทางการ · เป็นกันเองแบบพี่ชวนน้อง · ตลกเบาๆ แล้วบอกว่าโทนไหนเหมาะกับ Persona นี้ที่สุด"],
+["ลองเปลี่ยนคนที่คุยด้วย","สร้าง Persona อีกกลุ่ม: [นักศึกษาใกล้จบ / คนที่ทำงานอยู่แล้วอยากย้าย / ผู้ปกครองของผู้สมัคร] แล้วเขียน Hook ใหม่ให้เขา เทียบกับ Persona เดิมว่าต่างกันตรงไหน"],
+["ลองเปลี่ยนช่องทาง","เอา Key Message เดิมไปทำ 3 ช่องทาง: LinkedIn · LINE OA · Instagram Carousel 5 ภาพ ปรับมุมเปิดและความยาวให้เหมาะกับแต่ละช่องทาง ห้ามก๊อปข้อความเดียวกัน"],
+["ซ่อมประกาศงานเดิม","นี่คือประกาศงานเดิมของบริษัท (วางเนื้อหาไฟล์ 08-old-job-post) วิเคราะห์ว่าทำไมได้ผู้สมัครน้อย แล้วเขียนใหม่ให้ตรง Persona โดยใช้หลักฐานจริงจาก Knowledge Hub"]];
+function render(id,arr){const el=document.getElementById(id);arr.forEach(([t,p])=>{const d=document.createElement('div');d.className='p';
+d.innerHTML='<div class="t"><span></span><button>Copy</button></div><pre></pre>';
+d.querySelector('span').textContent=t;d.querySelector('pre').textContent=p;
+const b=d.querySelector('button');b.onclick=()=>{navigator.clipboard.writeText(p);b.textContent='Copied';b.className='ok';setTimeout(()=>{b.textContent='Copy';b.className=''},1500)};el.appendChild(d)})}
+render('p1',P1);render('p2',P2);render('p3',P3);
+</script></body></html>
